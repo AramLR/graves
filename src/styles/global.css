@@ -35,6 +35,9 @@
 	--blue: #0049af;
 	--blue-dark: #00327a;
 	--blue-light: #edf5ff;
+	--gold: #c9a227;
+	--gold-dark: #9a7a12;
+	--gold-light: #fbf4d8;
 	--surface: #ffffff;
 	--line: #dbe6f3;
 }
@@ -45,6 +48,9 @@
 	--blue: #78a9eb;
 	--blue-dark: #b8d4f8;
 	--blue-light: #172a48;
+	--gold: #d9b94a;
+	--gold-dark: #f0d58a;
+	--gold-light: #302919;
 	--surface: #101827;
 	--line: #2b3a52;
 }
@@ -77,6 +83,7 @@ body {
 	position: sticky;
 	z-index: 50;
 	top: 0;
+	border-top: 4px solid var(--gold);
 	border-bottom: 1px solid rgba(219, 230, 243, 0.9);
 	background: rgba(255, 255, 255, 0.94);
 	backdrop-filter: blur(14px);
@@ -192,7 +199,7 @@ body {
 }
 
 .site-footer {
-	border-top: 1px solid var(--line);
+	border-top: 3px solid var(--gold);
 	background: var(--surface);
 }
 
@@ -214,9 +221,10 @@ body {
 	margin-bottom: 28px;
 	padding: clamp(32px, 7vw, 72px);
 	border-radius: 28px;
-	background: linear-gradient(135deg, #00377f 0%, #0058c9 100%);
+	border: 1px solid rgba(201, 162, 39, 0.48);
+	background: linear-gradient(135deg, #002d70 0%, #0049af 72%, #1b63bc 100%);
 	color: white;
-	box-shadow: 0 20px 50px rgba(0, 73, 175, 0.16);
+	box-shadow: 0 20px 50px rgba(0, 73, 175, 0.16), inset 0 0 0 1px rgba(255, 220, 126, 0.12);
 }
 
 .hero::after {
@@ -232,7 +240,7 @@ body {
 
 .hero-kicker {
 	margin: 0 0 12px;
-	color: #bcdcff;
+	color: #edce76;
 	font-size: 13px;
 	font-weight: 800;
 	letter-spacing: 0.12em;
@@ -294,11 +302,6 @@ body {
 	color: white;
 }
 
-.primary-button:hover,
-.secondary-button:hover {
-	transform: translateY(-2px);
-}
-
 .content-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -316,7 +319,7 @@ body {
 
 .section-kicker {
 	margin: 0 0 8px;
-	color: var(--blue);
+	color: var(--gold-dark);
 	font-size: 12px;
 	font-weight: 800;
 	letter-spacing: 0.1em;
@@ -333,6 +336,7 @@ body {
 .content-card {
 	padding: clamp(24px, 4vw, 36px);
 	border: 1px solid var(--line);
+	border-top: 3px solid var(--gold);
 	border-radius: 22px;
 	background: var(--surface);
 	box-shadow: 0 10px 30px rgba(30, 64, 110, 0.06);
@@ -415,6 +419,7 @@ body {
 	margin-bottom: 22px;
 	padding: clamp(24px, 4vw, 36px);
 	border: 1px solid var(--line);
+	border-left: 4px solid var(--gold);
 	border-radius: 22px;
 	background: var(--surface);
 	box-shadow: 0 10px 30px rgba(30, 64, 110, 0.06);
@@ -429,7 +434,7 @@ body {
 
 .summary-card h3 {
 	margin: 24px 0 12px;
-	color: var(--blue);
+	color: var(--gold-dark);
 	font-size: 20px;
 }
 
@@ -468,6 +473,7 @@ body {
 .summary-card th {
 	background: var(--blue-light);
 	color: var(--blue-dark);
+	border-bottom: 2px solid var(--gold);
 }
 
 .summary-card tr:last-child td {
@@ -490,7 +496,7 @@ body {
 .summary-callout {
 	margin: 18px 0 0;
 	padding: 16px 18px;
-	border-left: 4px solid var(--blue);
+	border-left: 4px solid var(--gold);
 	border-radius: 10px;
 	background: var(--blue-light);
 }
@@ -498,6 +504,7 @@ body {
 .sources-card {
 	padding: clamp(24px, 5vw, 42px);
 	border: 1px solid var(--line);
+	border-top: 3px solid var(--gold);
 	border-radius: 24px;
 	background: var(--surface);
 	box-shadow: 0 10px 30px rgba(30, 64, 110, 0.05);
@@ -541,6 +548,7 @@ body {
 	margin: 0;
 	padding: 16px 18px;
 	border: 1px solid var(--line);
+	border-left: 3px solid var(--gold);
 	border-radius: 12px;
 	background: #fbfdff;
 	overflow-wrap: anywhere;
@@ -574,10 +582,13 @@ body {
 .quiz-controls .btn {
 	height: auto;
 	min-height: 48px;
+	border-color: var(--line);
+	color: var(--ink);
 }
 
 .quiz-shell {
 	border: 1px solid var(--line);
+	border-top: 3px solid var(--gold);
 	border-radius: 24px;
 	background: var(--surface);
 	box-shadow: 0 14px 36px rgba(30, 64, 110, 0.08);
@@ -641,6 +652,7 @@ body {
 .infographic-card {
 	padding: clamp(12px, 2.5vw, 24px);
 	border: 1px solid var(--line);
+	border-top: 3px solid var(--gold);
 	border-radius: 24px;
 	background: var(--surface);
 	box-shadow: 0 14px 36px rgba(30, 64, 110, 0.08);
