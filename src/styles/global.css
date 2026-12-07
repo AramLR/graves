@@ -779,6 +779,720 @@ body {
 	margin-inline: auto;
 }
 
+.simulator-page {
+	max-width: 1000px;
+	margin-inline: auto;
+}
+
+.simulator-page .page-heading {
+	max-width: 850px;
+	font-size: clamp(36px, 6vw, 58px);
+	line-height: 1.05;
+}
+
+.simulator-kicker {
+	color: var(--gold-dark);
+}
+
+.simulator-panel {
+	margin-bottom: 22px;
+	padding: clamp(20px, 4vw, 32px);
+	border: 1px solid var(--line);
+	border-top: 3px solid var(--gold);
+	border-radius: 22px;
+	background: var(--surface);
+	box-shadow: 0 10px 30px rgba(30, 64, 110, 0.06);
+}
+
+.simulator-panel-heading,
+.cascade-heading {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 18px;
+}
+
+.simulator-panel-heading h2 {
+	margin: 0;
+	font-size: clamp(22px, 4vw, 30px);
+	letter-spacing: -0.035em;
+}
+
+.simulator-panel-heading .section-kicker {
+	margin-bottom: 7px;
+}
+
+.simulator-live-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 11px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.simulator-live-label span {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #1c9a70;
+	box-shadow: 0 0 0 4px rgba(28, 154, 112, 0.12);
+}
+
+.scenario-controls {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+	margin-top: 22px;
+}
+
+.scenario-button {
+	display: flex;
+	min-height: 80px;
+	align-items: center;
+	gap: 12px;
+	padding: 13px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--surface);
+	color: var(--ink);
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.scenario-button:hover {
+	border-color: var(--blue);
+	transform: translateY(-1px);
+}
+
+.scenario-button.is-selected {
+	border-color: var(--blue);
+	background: var(--blue-light);
+	box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.scenario-number {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	flex: 0 0 34px;
+	place-items: center;
+	border-radius: 10px;
+	background: var(--blue-light);
+	color: var(--blue);
+	font-size: 12px;
+	font-weight: 800;
+}
+
+.scenario-button strong,
+.scenario-button small {
+	display: block;
+}
+
+.scenario-button strong {
+	font-size: 13px;
+}
+
+.scenario-button small {
+	margin-top: 4px;
+	color: var(--muted);
+	font-size: 11px;
+	line-height: 1.4;
+}
+
+.antibody-control {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+	margin-top: 18px;
+	padding: 15px 16px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--blue-light) 45%, var(--surface));
+}
+
+.antibody-control strong {
+	font-size: 14px;
+}
+
+.antibody-control p {
+	margin: 4px 0 0;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.simulator-switch {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 9px;
+	font-size: 12px;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.simulator-switch input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.simulator-switch-track {
+	position: relative;
+	width: 42px;
+	height: 24px;
+	border-radius: 999px;
+	background: #9aa8ba;
+	transition: background 160ms ease;
+}
+
+.simulator-switch-track::after {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: white;
+	content: "";
+	transition: transform 160ms ease;
+}
+
+.simulator-switch input:checked + .simulator-switch-track {
+	background: var(--blue);
+}
+
+.simulator-switch input:checked + .simulator-switch-track::after {
+	transform: translateX(18px);
+}
+
+.simulator-switch input:focus-visible + .simulator-switch-track {
+	outline: 3px solid var(--gold);
+	outline-offset: 3px;
+}
+
+.simulator-switch input:disabled + .simulator-switch-track {
+	opacity: 0.45;
+}
+
+.simulator-switch:has(input:disabled) {
+	cursor: not-allowed;
+}
+
+.axis-feedback {
+	max-width: 390px;
+	margin: 3px 0 0;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.axis-flow {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+	align-items: center;
+	gap: 7px;
+	margin-top: 24px;
+	padding: 18px 16px 30px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: color-mix(in srgb, var(--blue-light) 35%, var(--surface));
+}
+
+.axis-node {
+	display: flex;
+	min-height: 68px;
+	align-items: center;
+	gap: 11px;
+	padding: 12px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--surface);
+}
+
+.axis-node-icon {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	flex: 0 0 32px;
+	place-items: center;
+	border-radius: 10px;
+	background: var(--blue-light);
+	color: var(--blue);
+	font-weight: 900;
+}
+
+.axis-node strong,
+.axis-node span:not(.axis-node-icon) {
+	display: block;
+}
+
+.axis-node strong {
+	font-size: 12px;
+}
+
+.axis-node div > span {
+	margin-top: 4px;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.axis-node b {
+	color: var(--blue);
+}
+
+.axis-connector {
+	color: var(--gold-dark);
+	font-size: 22px;
+	font-weight: 900;
+	text-align: center;
+}
+
+.antibody-signal {
+	position: absolute;
+	right: 9%;
+	bottom: 4px;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	color: #a25b14;
+	font-size: 11px;
+	font-weight: 800;
+	transition: opacity 160ms ease;
+}
+
+.antibody-signal > span {
+	font-size: 19px;
+}
+
+.antibody-signal small {
+	color: var(--muted);
+	font-size: 10px;
+	font-weight: 600;
+}
+
+.axis-flow[data-antibodies="off"] .antibody-signal,
+.axis-flow[data-scenario="hashimoto"] .antibody-signal,
+.axis-flow[data-scenario="adenoma"] .antibody-signal {
+	opacity: 0.22;
+}
+
+.axis-flow[data-scenario="hashimoto"] [data-node="thyroid"],
+.cascade-flow[data-scenario="hashimoto"] .cascade-step,
+.cascade-flow[data-scenario="hashimoto"] .cascade-outcome {
+	border-color: #b76b6b;
+}
+
+.axis-flow[data-scenario="adenoma"] [data-node="pituitary"] {
+	border-color: var(--gold-dark);
+	box-shadow: inset 0 0 0 1px var(--gold-dark);
+}
+
+.cascade-heading {
+	align-items: center;
+	margin-top: 28px;
+}
+
+.cascade-heading h3 {
+	margin: 0;
+	font-size: 18px;
+}
+
+.cascade-heading p {
+	margin: 5px 0 0;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.cascade-status {
+	padding: 7px 10px;
+	border-radius: 999px;
+	background: var(--blue-light);
+	color: var(--blue);
+	font-size: 11px;
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+.cascade-flow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1.25fr) 18px minmax(0, 0.8fr) 18px minmax(0, 0.7fr) 18px minmax(0, 1.3fr);
+	align-items: center;
+	gap: 7px;
+	margin-top: 14px;
+}
+
+.cascade-step,
+.cascade-outcome {
+	min-height: 86px;
+	padding: 12px 10px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--surface);
+	transition: border-color 180ms ease, background 180ms ease, opacity 180ms ease;
+}
+
+.cascade-step > span,
+.cascade-outcome > span {
+	display: block;
+	margin-bottom: 7px;
+	color: var(--muted);
+	font-size: 10px;
+	font-weight: 800;
+}
+
+.cascade-step strong,
+.cascade-outcome strong {
+	display: block;
+	font-size: 12px;
+	line-height: 1.35;
+}
+
+.cascade-step small {
+	display: block;
+	margin-top: 4px;
+	color: var(--muted);
+	font-size: 10px;
+	line-height: 1.35;
+}
+
+.cascade-arrow {
+	color: var(--gold-dark);
+	font-weight: 900;
+	text-align: center;
+}
+
+.cascade-outcomes {
+	display: grid;
+	gap: 6px;
+}
+
+.cascade-flow[data-scenario="graves"][data-antibodies="on"] .cascade-step,
+.cascade-flow[data-scenario="graves"][data-antibodies="on"] .cascade-outcome,
+.cascade-flow[data-scenario="adenoma"] .cascade-step,
+.cascade-flow[data-scenario="adenoma"] .cascade-outcome {
+	border-color: var(--blue);
+	background: var(--blue-light);
+}
+
+.cascade-flow[data-antibodies="off"] .cascade-step,
+.cascade-flow[data-antibodies="off"] .cascade-outcome,
+.cascade-flow[data-scenario="hashimoto"] .cascade-step,
+.cascade-flow[data-scenario="hashimoto"] .cascade-outcome {
+	opacity: 0.62;
+}
+
+.cascade-flow[data-scenario="hashimoto"] .cascade-outcome {
+	background: color-mix(in srgb, #b76b6b 8%, var(--surface));
+}
+
+.cascade-note {
+	margin: 12px 0 0;
+	color: var(--muted);
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.result-diagnosis {
+	max-width: 260px;
+	padding: 8px 11px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--blue-light);
+	color: var(--blue);
+	font-size: 12px;
+	font-weight: 800;
+	text-align: center;
+}
+
+.lab-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 22px;
+}
+
+.lab-card {
+	display: flex;
+	min-height: 155px;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 18px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--surface);
+}
+
+.lab-name {
+	color: var(--muted);
+	font-size: 13px;
+	font-weight: 800;
+}
+
+.lab-card > strong {
+	margin-top: 5px;
+	font-size: clamp(28px, 5vw, 40px);
+	letter-spacing: -0.04em;
+	line-height: 1.1;
+}
+
+.lab-unit {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.lab-status {
+	margin-top: auto;
+	padding: 5px 9px;
+	border-radius: 999px;
+	background: var(--blue-light);
+	color: var(--blue);
+	font-size: 11px;
+	font-weight: 800;
+}
+
+.lab-card[data-level="high"] .lab-status {
+	background: #fff0e8;
+	color: #a34a15;
+}
+
+.lab-card[data-level="low"] .lab-status {
+	background: #eaf2ff;
+	color: #315b9d;
+}
+
+.feedback-explanation {
+	margin: 14px 0 0;
+	padding: 14px 16px;
+	border-left: 3px solid var(--gold);
+	border-radius: 0 10px 10px 0;
+	background: color-mix(in srgb, var(--gold-light) 45%, var(--surface));
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+.comparison-table-wrap {
+	margin-top: 24px;
+	overflow-x: auto;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+}
+
+.comparison-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12px;
+	text-align: left;
+}
+
+.comparison-table caption {
+	padding: 13px 14px;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 700;
+	text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+	padding: 12px 14px;
+	border-top: 1px solid var(--line);
+	vertical-align: top;
+}
+
+.comparison-table thead th {
+	background: var(--blue-light);
+	color: var(--blue-dark);
+	font-size: 11px;
+}
+
+.comparison-table tbody th {
+	white-space: nowrap;
+}
+
+.comparison-table tr.is-current > * {
+	background: color-mix(in srgb, var(--gold-light) 48%, var(--surface));
+}
+
+.simulator-disclaimer {
+	margin: 14px 0 0;
+	color: var(--muted);
+	font-size: 11px;
+	line-height: 1.6;
+}
+
+.quiz-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 18px;
+	color: var(--blue);
+	font-size: 14px;
+	font-weight: 800;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.pathophysiology-page {
+	max-width: 1000px;
+	margin-inline: auto;
+}
+
+.pathophysiology-page .page-heading {
+	max-width: 850px;
+	font-size: clamp(36px, 6vw, 58px);
+	line-height: 1.05;
+}
+
+.diagram-panel {
+	margin-bottom: 22px;
+	padding: clamp(20px, 4vw, 32px);
+	border: 1px solid var(--line);
+	border-top: 3px solid var(--gold);
+	border-radius: 22px;
+	background: var(--surface);
+	box-shadow: 0 10px 30px rgba(30, 64, 110, 0.06);
+}
+
+.diagram-section-heading {
+	margin-bottom: 20px;
+}
+
+.diagram-section-heading .section-kicker,
+.cascade-heading .section-kicker {
+	margin: 0 0 7px;
+}
+
+.diagram-section-heading h2 {
+	max-width: 750px;
+	margin: 0;
+	font-size: clamp(21px, 4vw, 29px);
+	line-height: 1.2;
+	letter-spacing: -0.035em;
+}
+
+.immune-sequence {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+	align-items: stretch;
+	gap: 10px;
+}
+
+.immune-step {
+	padding: 18px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--blue-light) 35%, var(--surface));
+}
+
+.immune-step-highlight {
+	border-color: var(--blue);
+	background: var(--blue-light);
+}
+
+.immune-step-number {
+	display: inline-grid;
+	width: 30px;
+	height: 30px;
+	place-items: center;
+	border-radius: 9px;
+	background: var(--surface);
+	color: var(--blue);
+	font-size: 11px;
+	font-weight: 900;
+}
+
+.immune-step h3 {
+	margin: 13px 0 7px;
+	font-size: 15px;
+	line-height: 1.35;
+}
+
+.immune-step p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.immune-arrow {
+	align-self: center;
+	color: var(--gold-dark);
+	font-size: 22px;
+	font-weight: 900;
+	text-align: center;
+}
+
+.axis-explanation {
+	margin: 14px 0 0;
+	padding: 13px 15px;
+	border-left: 3px solid var(--gold);
+	border-radius: 0 10px 10px 0;
+	background: color-mix(in srgb, var(--gold-light) 45%, var(--surface));
+	font-size: 13px;
+	line-height: 1.65;
+}
+
+.cascade-heading {
+	margin-top: 28px;
+}
+
+.cascade-heading h3 {
+	margin: 0;
+	font-size: 19px;
+}
+
+.cascade-heading .cascade-status {
+	margin-top: 5px;
+}
+
+.feedback-callout {
+	display: flex;
+	align-items: flex-start;
+	gap: 13px;
+	margin-top: 18px;
+	padding: 16px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--gold-light) 32%, var(--surface));
+}
+
+.feedback-symbol {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	flex: 0 0 34px;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--gold-light);
+	color: var(--gold-dark);
+	font-size: 20px;
+	font-weight: 900;
+}
+
+.feedback-callout strong {
+	font-size: 14px;
+}
+
+.feedback-callout p {
+	margin: 5px 0 0;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.65;
+}
+
 :root[data-theme="dark"] .site-header {
 	border-bottom-color: var(--line);
 	background: rgba(16, 24, 39, 0.94);
@@ -793,6 +1507,8 @@ body {
 :root[data-theme="dark"] .content-card,
 :root[data-theme="dark"] .summary-card,
 :root[data-theme="dark"] .quiz-shell,
+:root[data-theme="dark"] .simulator-panel,
+:root[data-theme="dark"] .diagram-panel,
 :root[data-theme="dark"] .infographic-card,
 :root[data-theme="dark"] .infographic-dialog,
 :root[data-theme="dark"] .quiz-result-panel {
@@ -864,6 +1580,7 @@ body {
 		gap: 0;
 		width: 100%;
 		justify-content: center;
+		flex-wrap: wrap;
 	}
 
 	.theme-toggle {
@@ -944,6 +1661,86 @@ body {
 	.infographic-viewer-viewport {
 		max-height: calc(92dvh - 155px);
 	}
+
+	.simulator-panel-heading {
+		flex-direction: column;
+	}
+
+	.simulator-live-label {
+		align-self: flex-start;
+	}
+
+	.scenario-controls {
+		grid-template-columns: 1fr;
+	}
+
+	.scenario-button {
+		min-height: 66px;
+	}
+
+	.axis-flow {
+		grid-template-columns: 1fr;
+		padding-bottom: 40px;
+	}
+
+	.axis-connector {
+		transform: rotate(90deg);
+		line-height: 1;
+	}
+
+	.antibody-signal {
+		right: auto;
+		left: 18px;
+	}
+
+	.cascade-heading {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.cascade-flow {
+		grid-template-columns: 1fr;
+	}
+
+	.cascade-step {
+		min-height: 0;
+	}
+
+	.cascade-arrow {
+		transform: rotate(90deg);
+		line-height: 1;
+	}
+
+	.cascade-outcomes {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.lab-grid {
+		gap: 8px;
+	}
+
+	.lab-card {
+		min-height: 140px;
+		padding: 12px;
+	}
+
+	.comparison-table {
+		min-width: 680px;
+	}
+
+	.immune-sequence {
+		grid-template-columns: 1fr;
+		gap: 6px;
+	}
+
+	.immune-arrow {
+		transform: rotate(90deg);
+		line-height: 1;
+	}
+
+	.immune-step {
+		padding: 15px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -953,7 +1750,8 @@ body {
 
 	.primary-button,
 	.secondary-button,
-	.nav-link {
+	.nav-link,
+	.scenario-button {
 		transition: none;
 	}
 }

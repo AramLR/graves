@@ -93,6 +93,15 @@ const isActive = (path: string) =>
 					<a
 						class:list={[
 							"nav-link",
+							{ active: isActive("/simulador") },
+						]}
+						href="/simulador/"
+					>
+						Fisiopatología
+					</a>
+					<a
+						class:list={[
+							"nav-link",
 							{ active: isActive("/quizzes") },
 						]}
 						href="/quizzes/"

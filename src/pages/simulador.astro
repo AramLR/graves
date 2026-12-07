@@ -1,0 +1,178 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Fisiopatología | Enfermedad de Graves">
+	<section
+		class="pathophysiology-page"
+		aria-labelledby="pathophysiology-title"
+	>
+		<header class="page-header">
+			<h1 id="pathophysiology-title" class="page-heading">
+				Fisiopatología de Graves
+			</h1>
+		</header>
+
+		<section class="diagram-panel" aria-labelledby="immune-title">
+			<div class="diagram-section-heading">
+				<p class="section-kicker">01 · Origen autoinmune</p>
+				<h2 id="immune-title">
+					Se producen anticuerpos que imitan a la TSH
+				</h2>
+			</div>
+
+			<div
+				class="immune-sequence"
+				aria-label="Secuencia de activación inmunitaria"
+			>
+				<article class="immune-step">
+					<span class="immune-step-number">01</span>
+					<h3>Pérdida de autotolerancia</h3>
+					<p>
+						El sistema inmune reconoce como blanco al receptor de
+						TSH (TSH-R).
+					</p>
+				</article>
+				<span class="immune-arrow" aria-hidden="true">
+					→
+				</span>
+				<article class="immune-step">
+					<span class="immune-step-number">02</span>
+					<h3>Activación de linfocitos B</h3>
+					<p>
+						Linfocitos T colaboradores favorecen su activación y
+						diferenciación.
+					</p>
+				</article>
+				<span class="immune-arrow" aria-hidden="true">
+					→
+				</span>
+				<article class="immune-step immune-step-highlight">
+					<span class="immune-step-number">03</span>
+					<h3>TRAb / TSI estimulantes</h3>
+					<p>
+						Las células plasmáticas producen IgG que se une al TSH-R
+						y lo activa.
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="diagram-panel axis-panel" aria-labelledby="axis-title">
+			<div class="diagram-section-heading">
+				<p class="section-kicker">
+					02 · Eje hipotálamo–hipófisis–tiroides
+				</p>
+				<h2 id="axis-title">
+					La retroalimentación baja la TSH, pero no detiene a los TRAb
+				</h2>
+			</div>
+
+			<div class="axis-flow" data-scenario="graves" data-antibodies="on">
+				<div class="axis-node" data-node="hypothalamus">
+					<span class="axis-node-icon" aria-hidden="true">
+						H
+					</span>
+					<div>
+						<strong>Hipotálamo</strong>
+						<span>
+							TRH <b>↓</b>
+						</span>
+					</div>
+				</div>
+				<span class="axis-connector" aria-hidden="true">
+					→
+				</span>
+				<div class="axis-node" data-node="pituitary">
+					<span class="axis-node-icon" aria-hidden="true">
+						H
+					</span>
+					<div>
+						<strong>Hipófisis anterior</strong>
+						<span>
+							TSH <b>↓ suprimida</b>
+						</span>
+					</div>
+				</div>
+				<span class="axis-connector" aria-hidden="true">
+					→
+				</span>
+				<div class="axis-node axis-node-thyroid" data-node="thyroid">
+					<span class="axis-node-icon" aria-hidden="true">
+						T
+					</span>
+					<div>
+						<strong>Tiroides</strong>
+						<span>TSH-R activado por TRAb / TSI</span>
+					</div>
+				</div>
+				<div class="antibody-signal">
+					<span aria-hidden="true">⌁</span> TRAb / TSI
+					<small>estimulan el receptor</small>
+				</div>
+			</div>
+
+			<div class="cascade-heading">
+				<div>
+					<p class="section-kicker">03 · Señal dentro del tirocito</p>
+					<h3>Cascada de señalización</h3>
+				</div>
+				<span class="cascade-status">Activación sostenida</span>
+			</div>
+
+			<div
+				class="cascade-flow"
+				data-scenario="graves"
+				data-antibodies="on"
+			>
+				<div class="cascade-step">
+					<span>01</span>
+					<strong>
+						G<sub>s</sub>
+					</strong>
+					<small>Proteína G</small>
+				</div>
+				<span class="cascade-arrow" aria-hidden="true">
+					→
+				</span>
+				<div class="cascade-step">
+					<span>02</span>
+					<strong>Adenilato ciclasa</strong>
+					<small>Activación enzimática</small>
+				</div>
+				<span class="cascade-arrow" aria-hidden="true">
+					→
+				</span>
+				<div class="cascade-step">
+					<span>03</span>
+					<strong>AMPc</strong>
+					<small>Segundo mensajero</small>
+				</div>
+				<span class="cascade-arrow" aria-hidden="true">
+					→
+				</span>
+				<div class="cascade-step">
+					<span>04</span>
+					<strong>PKA</strong>
+					<small>Fosforilación</small>
+				</div>
+				<span class="cascade-arrow" aria-hidden="true">
+					→
+				</span>
+				<div class="cascade-outcomes">
+					<div class="cascade-outcome">
+						<span>05</span>
+						<strong>
+							Síntesis y liberación de T<sub>3</sub> / T
+							<sub>4</sub> ↑
+						</strong>
+					</div>
+					<div class="cascade-outcome">
+						<span>06</span>
+						<strong>Crecimiento e hiperplasia folicular</strong>
+					</div>
+				</div>
+			</div>
+		</section>
+	</section>
+</SiteLayout>
