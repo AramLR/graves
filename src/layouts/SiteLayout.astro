@@ -21,7 +21,7 @@ const isActive = (path: string) =>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#0049af" />
-		<meta name="description" content="Información académica sobre la enfermedad de Graves." />
+		<meta name="description" content="Infografía Enfermedad Graves" />
 		<title>{title}</title>
 	</head>
 	<body>
@@ -41,10 +41,39 @@ const isActive = (path: string) =>
 					<span class="brand-name">Enfermedad de Graves</span>
 				</a>
 				<div class="nav-links">
-					<a class:list={["nav-link", { active: isActive("/") }]} href="/">Inicio</a>
-					<a class:list={["nav-link", { active: isActive("/infografia") }]} href="/infografia/">Infografía</a>
-					<a class:list={["nav-link", { active: isActive("/fuentes") }]} href="/fuentes/">Fuentes</a>
-					<a class:list={["nav-link", { active: isActive("/quizzes") }]} href="/quizzes/">Quizzes</a>
+					<a
+						class:list={["nav-link", { active: isActive("/") }]}
+						href="/"
+					>
+						Inicio
+					</a>
+					<a
+						class:list={[
+							"nav-link",
+							{ active: isActive("/infografia") },
+						]}
+						href="/infografia/"
+					>
+						Infografía
+					</a>
+					<a
+						class:list={[
+							"nav-link",
+							{ active: isActive("/resumen") },
+						]}
+						href="/resumen/"
+					>
+						Resumen
+					</a>
+					<a
+						class:list={[
+							"nav-link",
+							{ active: isActive("/quizzes") },
+						]}
+						href="/quizzes/"
+					>
+						Quizzes
+					</a>
 				</div>
 			</nav>
 		</header>

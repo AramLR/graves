@@ -325,6 +325,95 @@ body {
 	line-height: 1.7;
 }
 
+.summary-page {
+	max-width: 1000px;
+	margin-inline: auto;
+}
+
+.summary-card {
+	margin-bottom: 22px;
+	padding: clamp(24px, 4vw, 36px);
+	border: 1px solid var(--line);
+	border-radius: 22px;
+	background: var(--surface);
+	box-shadow: 0 10px 30px rgba(30, 64, 110, 0.06);
+}
+
+.summary-card h2 {
+	margin: 0 0 18px;
+	color: var(--ink);
+	font-size: clamp(24px, 4vw, 32px);
+	letter-spacing: -0.03em;
+}
+
+.summary-card h3 {
+	margin: 24px 0 12px;
+	color: var(--blue);
+	font-size: 20px;
+}
+
+.summary-card p,
+.summary-card li {
+	line-height: 1.72;
+}
+
+.summary-card ul,
+.summary-card ol {
+	margin: 0;
+	padding-left: 22px;
+}
+
+.summary-card li + li {
+	margin-top: 8px;
+}
+
+.summary-card table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+}
+
+.summary-card th,
+.summary-card td {
+	padding: 13px 14px;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+
+.summary-card th {
+	background: var(--blue-light);
+	color: var(--blue-dark);
+}
+
+.summary-card tr:last-child td {
+	border-bottom: 0;
+}
+
+.summary-card strong {
+	color: var(--ink);
+}
+
+.summary-table-wrapper {
+	width: 100%;
+	overflow-x: auto;
+}
+
+.summary-table-wrapper table {
+	min-width: 760px;
+}
+
+.summary-callout {
+	margin: 18px 0 0;
+	padding: 16px 18px;
+	border-left: 4px solid var(--blue);
+	border-radius: 10px;
+	background: var(--blue-light);
+}
+
 .sources-card {
 	padding: clamp(24px, 5vw, 42px);
 	border: 1px solid var(--line);
